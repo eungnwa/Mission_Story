@@ -1,0 +1,158 @@
+/* ── 글꼴 ─────────────────────────────── */
+@font-face{font-family:SUIT;src:url(SUIT-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(inter-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:Wix;src:url(wix-madefor-text-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(dm-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Playfair;src:url(playfair-display-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(noto-sans-kr-korean-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* ── 공통 값: 간격과 색은 여기서 한 번에 바꿀 수 있어요 ── */
+:root{
+  --u:min(calc(100vw / 1920),1px);        /* 피그마 1920px 기준 1px */
+  --side:clamp(20px,4.167vw,80px);        /* 좌우 여백 */
+  --gap-section:clamp(104px,12.5vw,240px);/* 큰 섹션 사이 */
+  --gap-chapter:clamp(72px,8.33vw,160px); /* 챕터 사이 */
+  --gap-text:clamp(24px,2.5vw,48px);      /* 사진과 글 사이 */
+  --ink:#131313;--green:#5e7a4f;--deep:#2e4a33;--paper:#e9e7e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:SUIT,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.03em;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.stories,.prayer,footer{max-width:1920px;margin:var(--gap-section) auto 0;padding:0 var(--side)}
+.mono{font-family:"DM Mono",monospace;letter-spacing:.1em;font-size:clamp(12px,.94vw,18px);color:#666}
+.green{color:var(--green)}
+.display{font:italic 900 clamp(48px,5vw,96px)/1.2 Inter,sans-serif;color:#000;letter-spacing:0}
+.display.light{font-weight:700;line-height:1;letter-spacing:-.02em}
+.essay{margin-top:var(--gap-text);font-size:clamp(17px,1.25vw,24px);line-height:1.65}
+.essay p+p{margin-top:1.65em}
+
+/* ── 첫 화면 ───────────────────────────── */
+.hero{position:relative;width:calc(1920*var(--u));height:calc(1213*var(--u));margin:0 auto}
+.eyebrow{position:absolute;top:calc(84*var(--u));width:100%;text-align:center;font:clamp(13px,calc(24*var(--u)),24px)/1.3 "DM Mono",monospace;letter-spacing:.1em;color:var(--green)}
+.hero h1{font:400 calc(120*var(--u))/1.26 Wix,sans-serif;letter-spacing:0;color:#000}
+.line,.icon,.oval{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u))}
+.line{white-space:nowrap}
+.line.strong{font-weight:600;letter-spacing:.02em}
+.icon{width:calc(var(--w)*var(--u))}
+.oval{--x:1446;--y:743;width:calc(394*var(--u));height:calc(311*var(--u));object-fit:cover;border-radius:999px}
+
+/* ── 왜 필리핀인가 ─────────────────────── */
+.why{position:relative;margin-top:var(--gap-section);min-height:min(56.25vw,1080px);display:flex;align-items:center;color:#fff;background:#222;overflow:hidden}
+.why .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.why::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:1}
+.why-text{position:relative;z-index:2;width:100%;max-width:1920px;margin:0 auto;padding:clamp(72px,6vw,120px) var(--side);font-size:clamp(16px,1.042vw,20px);line-height:1.7}
+.why-text p:not(.serif){max-width:clamp(480px,28.4vw,545px)}
+.why-text p+p{margin-top:1.7em}
+.serif{font:italic 400 clamp(30px,2.7vw,52px)/1 Playfair,serif;color:#b4b2ab;letter-spacing:0}
+.why h2{font:700 clamp(28px,2.3vw,44px)/1.25 "Noto Sans KR",SUIT,sans-serif;letter-spacing:-.03em;margin:16px 0 clamp(28px,2.5vw,48px)}
+
+/* ── 팀 소개 ───────────────────────────── */
+.team{margin-top:var(--gap-section);text-align:center;--t:min(calc((100vw - 40px)/1090),max(.62px,calc(100vw/1920)),1px)}
+.team-row{display:flex;justify-content:center;align-items:center;gap:calc(32*var(--t));font:800 calc(177*var(--t))/1 Wix,sans-serif;letter-spacing:.02em}
+.team-row span{flex:0 0 calc(300*var(--t))}
+.team-row span:first-child{text-align:right}.team-row span:last-child{text-align:left}
+.team-row img{width:calc(419*var(--t));border-radius:999px 999px 0 0}
+.team .logo{position:relative;width:calc(691*var(--t));margin:calc(-79*var(--t)) auto 0}
+.team p{font:600 clamp(18px,calc(50*var(--t)),50px)/1.2 Inter,sans-serif;letter-spacing:0;margin-top:calc(46*var(--t));color:#000}
+
+/* ── 이야기와 콜라주 ───────────────────── */
+.stories>.essay{margin-top:clamp(20px,2.1vw,40px)}
+.chapter{margin-top:var(--gap-chapter)}
+.collage{display:flex;aspect-ratio:1760/964;container-type:inline-size;overflow:hidden}
+.col{display:flex;flex-direction:column;flex-basis:0;min-width:0}
+.collage figure{position:relative;flex:var(--h) 1 0;min-height:0;overflow:hidden}
+.collage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.titled::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#000)}
+.lead figure+.titled::after{inset:0}
+.collage h3{position:absolute;z-index:1;left:2.05cqw;right:0;bottom:2.05cqw;max-width:6.9em;font:900 4.32cqw/1.185 Inter,sans-serif;letter-spacing:.11em;color:#fff}
+.wide{margin-top:clamp(48px,5vw,96px)}
+.wide img{width:100%;aspect-ratio:1760/720;object-fit:cover}
+
+/* ── 기도편지 ──────────────────────────── */
+.sub{margin-top:clamp(12px,1.25vw,24px);font-size:clamp(22px,2.5vw,48px);font-weight:600;line-height:1.25;color:#53514a}
+.letters{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.04vw,20px);margin-top:clamp(28px,2.1vw,40px)}
+.letter{container-type:inline-size;background:var(--paper);padding:clamp(40px,4.2vw,80px) clamp(24px,3.4vw,65px);font-size:clamp(16px,1.02vw,19.5px);line-height:1.75;color:#222}
+.letter>p{margin-top:1.35em}
+.letter .intro{font-size:1.08em;margin-top:2.4em}
+.letter>h3{font-size:clamp(23px,1.85vw,35px);font-weight:600;line-height:1.3;color:var(--deep)}
+.letter>h3:not(:first-child){margin-top:1.8em}
+.letter>h3+p{margin-top:.8em}
+.letter-head{position:relative;display:flex;gap:3cqw;align-items:flex-end}
+.tagline{position:absolute;left:0;top:0;font:italic 400 7.6cqw/1.1 Playfair,serif;letter-spacing:0;color:#c3c8c0}
+.portrait{position:relative;width:29cqw;margin-left:11cqw;flex:none}
+.letter-head h3 img{width:41cqw;margin-top:4cqw}
+.letter .mono{font-size:clamp(11px,.7vw,13px);line-height:1.4}
+.letter ol{list-style:none;counter-reset:n;margin-top:.9em}
+.letter li{counter-increment:n;position:relative;padding-left:2.4em}
+.letter li+li{margin-top:.7em}
+.letter li::before{content:"0" counter(n);position:absolute;left:0;color:var(--green);font-weight:600}
+.letter dl{margin-top:.8em}
+.letter dl div{display:flex;gap:1.2em}
+.letter dl div+div{margin-top:.35em}
+.letter dt{flex:0 0 4.2em;color:var(--green);font-weight:600}
+.letter-foot{margin-top:3.4em;padding-top:2.6em;border-top:1px solid #cfd0ca}
+.qr{display:flex;gap:22px;align-items:center;font-size:.8em;line-height:1.6}
+.qr img{flex:none;width:104px;border-radius:6px}
+.qr b,.qr .mono{display:block}
+.qr b{font-size:1.25em;color:var(--deep)}
+.letter .qr .green{color:var(--green)}
+.sign{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:2em}
+.sign img{width:214px}
+
+/* ── 연락처 ────────────────────────────── */
+.contact{display:flex;justify-content:space-between;gap:40px}
+footer .display.light{font-size:clamp(44px,4.6vw,88px)}
+.links{width:41%;display:grid;gap:32px;align-content:start}
+.links a{display:block}
+.val{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:clamp(20px,1.56vw,30px);line-height:1.45}
+.val svg{width:1em;color:var(--green);transition:transform .2s}
+.links a:hover svg{transform:translate(3px,-3px)}
+.copy{text-align:center;margin-top:clamp(56px,4.2vw,80px);padding:32px 0 48px;border-top:1px solid #d9d9d2}
+
+/* ── 태블릿 ────────────────────────────── */
+@media (max-width:1023px){
+  .letters{grid-template-columns:1fr}
+  .letter{font-size:17px;padding:clamp(40px,7vw,72px) clamp(24px,7vw,64px)}
+  .links{width:50%}
+}
+
+/* ── 모바일 ────────────────────────────── */
+@media (max-width:699px){
+  .essay{line-height:1.75}
+  .essay br{display:none}
+  .hero{width:auto;height:auto;padding:28px var(--side) 0}
+  .eyebrow{position:static;font-size:11px;letter-spacing:.04em}
+  .hero h1{margin-top:36px;font-size:clamp(34px,11vw,72px);line-height:1.22;letter-spacing:-.02em}
+  .line,.icon,.oval{position:static}
+  .line{display:inline;white-space:normal}
+  .line.strong{letter-spacing:0}
+  .icon{display:inline-block;width:auto;height:.95em;aspect-ratio:var(--ar);vertical-align:-.14em;margin:0 .06em}
+  .icon.jesus{height:1.25em;vertical-align:-.3em}
+  .icon.fish{height:.62em;vertical-align:0}
+  .oval{display:inline-block;width:1.7em;height:1em;vertical-align:-.16em}
+  .why{align-items:flex-end}
+  .why::before{background:rgba(0,0,0,.6)}
+  .why-text p:not(.serif){max-width:none}
+  .team p{margin-top:20px}
+  .collage{flex-wrap:wrap;aspect-ratio:auto;overflow:visible}
+  .col{flex:1 1 50%;aspect-ratio:587/964}
+  .col.lead,.col.full{flex:0 0 100%;aspect-ratio:auto}
+  .lead figure,.full figure{flex:none;aspect-ratio:586/482}
+  .lead figure:only-child{aspect-ratio:4/5}
+  .collage h3{left:20px;bottom:18px;font-size:10.6cqw;letter-spacing:.07em}
+  .wide img{aspect-ratio:4/3}
+  .stories .chapter .collage,.stories .wide{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side))}
+  .letter{padding:40px 22px}
+  .qr{align-items:flex-start;gap:16px}
+  .qr img{width:84px}
+  .contact{flex-direction:column}
+  .links{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 인스타그램 화면은 위쪽이 보이게 */
+.collage img[src$="prep-1.jpg"]{object-position:top}
