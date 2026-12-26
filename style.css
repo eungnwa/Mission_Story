@@ -74,34 +74,13 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 
 /* ── 기도편지 ──────────────────────────── */
 .sub{margin-top:clamp(12px,1.25vw,24px);font-size:clamp(22px,2.5vw,48px);font-weight:600;line-height:1.25;color:#53514a}
-.letters{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.04vw,20px);margin-top:clamp(28px,2.1vw,40px)}
-.letter{container-type:inline-size;background:var(--paper);padding:clamp(40px,4.2vw,80px) clamp(24px,3.4vw,65px);font-size:clamp(16px,1.02vw,19.5px);line-height:1.75;color:#222}
-.letter>p{margin-top:1.35em}
-.letter .intro{font-size:1.08em;margin-top:2.4em}
-.letter>h3{font-size:clamp(23px,1.85vw,35px);font-weight:600;line-height:1.3;color:var(--deep)}
-.letter>h3:not(:first-child){margin-top:1.8em}
-.letter>h3+p{margin-top:.8em}
-.letter-head{position:relative;display:flex;gap:3cqw;align-items:flex-end}
-.tagline{position:absolute;left:0;top:0;font:italic 400 7.6cqw/1.1 Playfair,serif;letter-spacing:0;color:#c3c8c0}
-.portrait{position:relative;width:29cqw;margin-left:11cqw;flex:none}
-.letter-head h3 img{width:41cqw;margin-top:4cqw}
-.letter .mono{font-size:clamp(11px,.7vw,13px);line-height:1.4}
-.letter ol{list-style:none;counter-reset:n;margin-top:.9em}
-.letter li{counter-increment:n;position:relative;padding-left:2.4em}
-.letter li+li{margin-top:.7em}
-.letter li::before{content:"0" counter(n);position:absolute;left:0;color:var(--green);font-weight:600}
-.letter dl{margin-top:.8em}
-.letter dl div{display:flex;gap:1.2em}
-.letter dl div+div{margin-top:.35em}
-.letter dt{flex:0 0 4.2em;color:var(--green);font-weight:600}
-.letter-foot{margin-top:3.4em;padding-top:2.6em;border-top:1px solid #cfd0ca}
-.qr{display:flex;gap:22px;align-items:center;font-size:.8em;line-height:1.6}
-.qr img{flex:none;width:104px;border-radius:6px}
-.qr b,.qr .mono{display:block}
-.qr b{font-size:1.25em;color:var(--deep)}
-.letter .qr .green{color:var(--green)}
-.sign{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:2em}
-.sign img{width:214px}
+.letters{display:grid;grid-template-columns:1fr 1fr;gap:1.04vw;margin-top:clamp(28px,2.1vw,40px)} /* 어느 화면에서나 두 장을 나란히 */
+@media (min-width:1920px){.letters{gap:20px}}
+.letter{position:relative}
+.letter a,.letter img{display:block;width:100%}
+.letter .qr-link{position:absolute;left:7.5%;top:80.5%;width:64%;height:9.5%}
+.hint{display:none;margin-top:12px;text-align:center;font-size:13px;color:#666}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ── 연락처 ────────────────────────────── */
 .contact{display:flex;justify-content:space-between;gap:40px}
@@ -115,8 +94,6 @@ footer .display.light{font-size:clamp(44px,4.6vw,88px)}
 
 /* ── 태블릿 ────────────────────────────── */
 @media (max-width:1023px){
-  .letters{grid-template-columns:1fr}
-  .letter{font-size:17px;padding:clamp(40px,7vw,72px) clamp(24px,7vw,64px)}
   .links{width:50%}
 }
 
@@ -146,9 +123,6 @@ footer .display.light{font-size:clamp(44px,4.6vw,88px)}
   .collage h3{left:20px;bottom:18px;font-size:10.6cqw;letter-spacing:.07em}
   .wide img{aspect-ratio:4/3}
   .stories .chapter .collage,.stories .wide{margin-left:calc(-1*var(--side));margin-right:calc(-1*var(--side))}
-  .letter{padding:40px 22px}
-  .qr{align-items:flex-start;gap:16px}
-  .qr img{width:84px}
   .contact{flex-direction:column}
   .links{width:100%}
 }
@@ -156,3 +130,62 @@ footer .display.light{font-size:clamp(44px,4.6vw,88px)}
 
 /* 인스타그램 화면은 위쪽이 보이게 */
 .collage img[src$="prep-1.jpg"]{object-position:top}
+
+/* 모바일: 제목이 있는 사진이 항상 맨 위로 */
+@media (max-width:699px){.lead .titled{order:-1}}
+
+/* 첫 화면: PC용과 모바일용 문장을 화면 폭에 따라 하나만 보여줌 */
+.hero h1.m{display:none}
+@media (max-width:699px){
+  .hero h1.pc{display:none}
+  .hero{padding-top:24px}
+  .hero h1.m{--m:calc((100vw - 2*var(--side))/1180);display:block;margin-top:32px;font-size:calc(120*var(--m));line-height:1.4;letter-spacing:0}
+  .m .row{display:flex;justify-content:space-between;align-items:center;height:1.4em;white-space:nowrap}
+  .m .b{font-weight:600}
+  .m .icon,.m .icon.jesus,.m .icon.fish{display:block;width:calc(var(--w)*var(--m));height:auto;margin:0;flex:none}
+  .m .oval{display:block;width:calc(340*var(--m));height:calc(132*var(--m));flex:none}
+}
+
+/* 모바일: 사진을 자르지 않고 전체를 보여줌 */
+@media (max-width:699px){
+  .why{display:block;background:#171310}
+  .why::before{display:none}
+  .why .bg{position:static;height:auto}
+  .why-text{padding-top:36px;padding-bottom:64px}
+  .lead figure,.lead figure:only-child,.full figure{aspect-ratio:auto}
+  .lead img,.full img{position:static;height:auto}
+  .wide img{aspect-ratio:auto}
+}
+
+/* 모바일 기도편지: 작게 보이므로 어디를 눌러도 크게 열림 */
+@media (max-width:699px){
+  .letters{gap:6px;margin-left:-8px;margin-right:-8px}
+  .letter .qr-link{display:none}
+  .hint{display:block}
+}
+
+/* 모바일 첫 화면: 줄마다 빈틈없이 채움 */
+@media (max-width:699px){
+  .hero{padding-top:20px}
+  .hero h1.m{--m:calc((100vw - 2*var(--side))/1112);margin-top:26px}
+  .m .row{height:1.3em}
+  .m .icon.jesus{transform:translate(calc(-18*var(--m)),calc(-24*var(--m)))}
+  .m .icon.fish{width:calc(310*var(--m));transform:translate(calc(-18*var(--m)),calc(8*var(--m)))}
+  .m .oval{width:calc(306*var(--m));height:calc(136*var(--m))}
+}
+
+/* 모바일: 전체 위아래 여백 줄이기 */
+@media (max-width:699px){
+  :root{--gap-section:68px;--gap-chapter:48px;--gap-text:20px}
+  .why{margin-top:44px}
+  .why-text{padding-top:28px;padding-bottom:44px}
+  .why h2{margin:12px 0 22px}
+  .stories>.essay{margin-top:16px}
+  .essay p+p,.why-text p+p{margin-top:1.1em}
+  .essay{line-height:1.68}
+  .wide{margin-top:36px}
+  .letters{margin-top:20px}
+  .contact{gap:28px}
+  .links{gap:22px}
+  .copy{margin-top:40px;padding:22px 0 32px}
+}
