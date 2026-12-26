@@ -14,7 +14,7 @@
   <!-- 첫 화면 -->
   <header class="hero">
     <p class="eyebrow">Eunhwa’s Manila Mission Story — January 2026</p>
-    <h1>
+    <h1 class="pc">
       <span class="line strong" style="--x:80;--y:227">Loved by God</span> <img class="icon jesus" style="--x:895;--y:162;--w:237;--ar:237/196" src="icon-jesus.png" width="237" height="196" alt="">
       <span class="line strong" style="--x:1124;--y:227">sent to love.</span>
       <span class="line" style="--x:80;--y:394">In January 2026</span> <img class="icon fish" style="--x:1037;--y:424;--w:232;--ar:232/106" src="icon-fish.png" width="232" height="106" alt="">
@@ -26,6 +26,18 @@
       <span class="line" style="--x:80;--y:895">and experienced</span> <img class="icon divide" style="--x:1072;--y:922;--w:115;--ar:115/115" src="icon-divide.png" width="115" height="115" alt=""> <img class="icon fire" style="--x:1264;--y:902;--w:105;--ar:105/139" src="icon-fire.png" width="105" height="139" alt="">
       <img class="icon question" style="--x:95;--y:1099;--w:56;--ar:56/91" src="icon-question.png" width="56" height="91" alt=""> <img class="icon cross" style="--x:200;--y:1096;--w:73;--ar:73/104" src="icon-cross.png" width="73" height="104" alt="">
       <span class="line" style="--x:301;--y:1062">His call to share the Gospel.</span>
+    </h1>
+    <!-- 모바일용 첫 문장: 줄마다 양쪽 끝을 맞춤 -->
+    <h1 class="m">
+      <span class="row b"><span>Loved by God</span> <img class="icon jesus" style="--x:895;--y:162;--w:237;--ar:237/196" src="icon-jesus.png" width="237" height="196" alt=""></span>
+      <span class="row b"><span>sent to love.</span> <img class="icon fish" style="--x:1037;--y:424;--w:232;--ar:232/106" src="icon-fish.png" width="232" height="106" alt=""></span>
+      <span class="row"><span>In January 2026</span> <img class="icon question" style="--x:95;--y:1099;--w:56;--ar:56/91" src="icon-question.png" width="56" height="91" alt=""> <img class="icon cross" style="--x:200;--y:1096;--w:73;--ar:73/104" src="icon-cross.png" width="73" height="104" alt=""></span>
+      <span class="row"><span>I traveled</span> <span>to Manila,</span></span>
+      <span class="row"><span>where</span> <img class="icon heart" style="--x:1064;--y:600;--w:77;--ar:77/96" src="icon-heart.png" width="77" height="96" alt=""> <span>I witnessed</span></span>
+      <span class="row"><span>God’s love for</span> <img class="oval" src="manila.jpg" width="394" height="311" alt="마닐라에서 찍은 사진"></span>
+      <span class="row"><span>its people</span> <img class="icon divide" style="--x:1072;--y:922;--w:115;--ar:115/115" src="icon-divide.png" width="115" height="115" alt=""> <img class="icon fire" style="--x:1264;--y:902;--w:105;--ar:105/139" src="icon-fire.png" width="105" height="139" alt=""> <span>and</span></span>
+      <span class="row"><span>experienced</span> <span>His call</span></span>
+      <span class="row"><span>to share</span> <span>the Gospel.</span></span>
     </h1>
   </header>
 
@@ -208,7 +220,7 @@
           <figure style="--h:964"><img src="soul-3.jpg" width="587" height="964" alt="함께 찍은 네컷사진" loading="lazy"></figure>
         </div>
         <div class="col" style="flex-grow:587">
-          <figure style="--h:964"><img src="soul-4.jpg" width="587" height="964" alt="대화를 돕던 번역 화면(내용은 가렸습니다)" loading="lazy"></figure>
+          <figure style="--h:964"><img src="soul-4.jpg" width="587" height="964" alt="대화를 돕던 번역 화면" loading="lazy"></figure>
         </div>
       </div>
       <div class="essay">
@@ -262,13 +274,24 @@
     <h2 class="display light">PRAYER LETTER</h2>
     <p class="sub">보내는 선교사로 함께 동역해주세요.</p>
     <div class="letters">
+      <div class="letter">
+        <a href="letter-1.png" aria-label="기도편지 첫 번째 장 크게 보기"><img src="letter-1.png" width="1740" height="2576" alt="" loading="lazy"></a>
+        <a class="qr-link" href="https://m.site.naver.com/2lBdE" target="_blank" rel="noopener" aria-label="지난 1월, 첫 마닐라 선교 이야기"></a>
+      </div>
+      <div class="letter">
+        <a href="letter-2.png" aria-label="기도편지 두 번째 장 크게 보기"><img src="letter-2.png" width="1740" height="2576" alt="" loading="lazy"></a>
+      </div>
+    </div>
+    <p class="hint">편지를 누르면 크게 볼 수 있어요</p>
+    <!-- 화면 낭독기와 검색용 편지 글 (눈에는 보이지 않음) -->
+    <div class="sr-only">
       <article class="letter">
         <div class="letter-head">
           <p class="tagline" lang="en">Called<br>once,<br>sent<br>again</p>
-          <img class="portrait" src="portrait.png" width="436" height="501" alt="최은화" loading="lazy">
+          
           <div>
             <p class="mono">2027 WINTER MISSION<br>ADAMSON UNIVERSITY</p>
-            <h3><img src="letter-title.png" width="899" height="516" alt="다시, 마닐라로" loading="lazy"></h3>
+            <h3>다시, 마닐라로</h3>
           </div>
         </div>
         <p class="intro">안녕하세요. 계원예술대학교 디지털미디어디자인과 25학번 최은화입니다. 현재 서울 상월곡에 위치한 맑은샘광천교회에 출석하여 만나부 식당 봉사자로 섬기고 있으며, 한국대학생선교회(CCC) 계원예대 동아리 대표순장으로 캠퍼스를 섬기고 있습니다.</p>
@@ -276,11 +299,11 @@
         <p>선교 이후에는 대표순장으로 캠퍼스를 섬기며 연약한 저를 택하여 사용하시는 하나님을 경험했습니다. 그 과정에서 제 능력을 의지하기보다 하나님의 은혜를 구하며 그분을 신뢰하는 법을 배웠습니다. 또한 복음을 전하는 일이 단순한 선택이 아닌, 주님께서 맡기신 사명임을 더욱 깊이 깨닫게 되었습니다. 때문에 제가 받은 하나님의 사랑과 복음을 다른 이들에게 전하고자 다시 마닐라로 향합니다.</p>
         <p>지난 선교에는 순원으로 참여했지만, 이번에는 순장으로 딸순원과 함께합니다. 저와 딸순원 모두 복음을 전하는 가운데 하나님을 더욱 깊이 알아가고, 하나님의 시선과 마음을 품게 되기를 소망합니다. 이번에는 마닐라에 위치한 아담슨 대학교에서 새로운 친구들에게 복음을 전합니다. 그들이 하나님의 조건 없는 사랑을 깨닫고, 예수 그리스도 안에서 참된 자유와 기쁨을 누리기를 소망합니다.</p>
         <div class="letter-foot">
-          <a class="qr" href="https://m.site.naver.com/2lBdE" target="_blank" rel="noopener">
-            <img src="qr.png" width="726" height="726" alt="지난 선교 이야기로 이동하는 QR코드" loading="lazy">
+          
+            
             <span><span class="mono green">LAST WINTER · HALO TEAM</span><b>지난 1월, 첫 마닐라 선교 이야기</b>2026년 1월, 필리핀 마닐라 UST 캠퍼스에서 만난 친구들과 그 가운데 함께하신 하나님의 일하심을 QR코드를 통해 확인해 보세요.</span>
-          </a>
-          <div class="sign"><p class="mono">METRO MANILA, PH · 2027.01.07 — 01.29</p><img src="signature.png" width="855" height="121" alt="with love, Eunhwa" loading="lazy"></div>
+          
+          <div class="sign"><p class="mono">METRO MANILA, PH · 2027.01.07 — 01.29</p></div>
         </div>
       </article>
       <article class="letter">
@@ -299,7 +322,7 @@
         <dl>
           <div><dt>후원 계좌</dt><dd>신한 110-502-288665 (최은화)</dd></div>
           <div><dt>필요 재정</dt><dd>150만원 (항공료 별도)</dd></div>
-          <div><dt>연락처</dt><dd><a href="tel:01089270314">010-8927-0314</a></dd></div>
+          <div><dt>연락처</dt><dd>010-8927-0314</dd></div>
         </dl>
       </article>
     </div>
